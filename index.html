@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paul | 成長系統設計者 - 30年未來天賦與定位羅盤</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        tech: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            accent: '#4f46e5', // Deep Royal Blue/Indigo
+                            emerald: '#059669', // Deep Growth Emerald
+                            rose: '#e11d48', // Challenge Rose
+                            gold: '#d97706', // Gold Accent
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fcfdfe;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        /* Premium glassmorphism panel with extremely subtle borders */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.7);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.04);
+            border-color: rgba(79, 70, 229, 0.25);
+        }
+        /* Tech-mesh Grid Background Pattern - Premium Light Mode */
+        .tech-bg {
+            background-image: 
+                radial-gradient(circle at 90% 10%, rgba(79, 70, 229, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(5, 150, 105, 0.04) 0%, transparent 45%),
+                linear-gradient(rgba(252, 253, 254, 0.95), rgba(252, 253, 254, 0.95)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h1v1H0zm59 59h1v1h-1z' fill='%236366f1' fill-opacity='0.08' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Active button effect */
+        .btn-active {
+            background-color: #4f46e5;
+            color: white !important;
+            box-shadow: 0 4px 18px rgba(79, 70, 229, 0.25);
+        }
+        /* Subtle glow pulse */
+        .glow-pulse {
+            animation: pulse 3s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0px rgba(79, 70, 229, 0.2); }
+            100% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
+        }
+    </style>
+</head>
+<body class="tech-bg font-sans antialiased min-h-screen">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-slate-200/50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="h-9 w-9 bg-tech-accent rounded-xl flex items-center justify-center shadow-md shadow-indigo-100">
+                    <i class="fa-solid fa-network-wired text-white text-md"></i>
+                </div>
+                <span class="text-lg font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-tech-900 via-tech-accent to-tech-emerald font-mono">
+                    PAUL.SYSTEM.DESIGN
+                </span>
+            </div>
+            <div class="hidden lg:flex space-x-8 text-sm font-medium text-slate-600">
+                <a href="#problem-context" class="hover:text-tech-accent transition-colors">定位困惑</a>
+                <a href="#future-framework" class="hover:text-tech-accent transition-colors">30年趨勢羅盤</a>
+                <a href="#talent-matrix" class="hover:text-tech-accent transition-colors">核心天賦</a>
+                <a href="#system-simulator" class="hover:text-tech-accent transition-colors">系統模擬器</a>
+                <a href="#ikigai" class="hover:text-tech-accent transition-colors">生之意義</a>
+                <a href="#roadmap" class="hover:text-tech-accent transition-colors">戰略藍圖</a>
+            </div>
+            <div>
+                <a href="#future-framework" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-tech-accent bg-indigo-50 border border-indigo-100/50 hover:bg-tech-accent hover:text-white transition-all duration-300 rounded-lg shadow-sm">
+                    洞察 30 年趨勢
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-24">
+
+        <!-- Hero Section: Premium Positioning Header -->
+        <section class="text-center space-y-8 py-12 relative">
+            <div class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-indigo-500/5 to-transparent blur-3xl -z-10"></div>
+            
+            <div class="inline-flex items-center space-x-2 bg-indigo-50 border border-indigo-100/50 px-4 py-1.5 rounded-full text-xs font-semibold text-tech-accent tracking-wider uppercase mb-2">
+                <i class="fa-solid fa-compass animate-spin" style="animation-duration: 15s;"></i>
+                <span>Paul's Ultimate Career Positioning</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold text-tech-900 tracking-tight leading-tight max-w-5xl mx-auto">
+                以不變的底層系統天賦<br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-tech-accent via-indigo-500 to-tech-emerald">
+                    駕馭未來 30 年的世界變革
+                </span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-500 max-w-3xl mx-auto font-light leading-relaxed">
+                測驗顯示你最適合擔任 <span class="font-semibold text-slate-800">成長系統設計者 (Growth Systems Builder)</span>。然而，在面對未來世界情勢與產業趨勢的不確定時，如何有邏輯、有系統地規劃職涯？
+            </p>
+
+            <div class="flex justify-center gap-4">
+                <a href="#future-framework" class="px-6 py-3 bg-tech-accent text-white rounded-xl shadow-lg shadow-indigo-100 hover:shadow-indigo-200 hover:-translate-y-0.5 transition-all font-semibold text-sm">
+                    進入四層決策分析
+                </a>
+                <a href="#system-simulator" class="px-6 py-3 bg-white text-slate-700 border border-slate-200 rounded-xl hover:bg-slate-50 hover:-translate-y-0.5 transition-all font-semibold text-sm">
+                    體驗系統最佳化遊戲
+                </a>
+            </div>
+        </section>
+
+        <!-- Section: Problem Context & Meta Skill Paradigm -->
+        <section id="problem-context" class="py-4">
+            <div class="glass-card rounded-3xl p-8 md:p-12 border border-slate-100 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-slate-100/40 rounded-full blur-3xl -z-10"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="text-xs font-bold tracking-widest text-indigo-600 uppercase font-mono">THE CORE QUESTION / 核心反思</div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">面對混沌變遷，我們該如何錨定自我定位？</h2>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            面對未來三十年，大多數人的思考盲點是：<strong>「未來哪一個產業最賺錢？哪一個技術最熱門？」</strong>。然而，產業會興衰、公司會更迭、技術工具會被 AI 完全改寫。
+                        </p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            最接近本質的思考方式，是退回到<strong>「底層能力（Meta Skill）」</strong>。那些跨越產業、無法輕易被自動化取代的、整合策略與組織結構的能力。而你的天賦正好完美座落於此：將混亂事物解構，重組成可自我運轉的高效系統。
+                        </p>
+                        <div class="bg-indigo-50/50 border border-indigo-100/50 rounded-2xl p-5 space-y-2">
+                            <span class="text-xs font-bold text-tech-accent font-mono uppercase">系統性思考的核心轉換</span>
+                            <div class="flex items-center space-x-3 text-xs text-slate-600">
+                                <span class="line-through text-slate-400">追逐特定產業 & 單點工具</span>
+                                <i class="fa-solid fa-arrow-right text-tech-accent"></i>
+                                <span class="font-semibold text-slate-800">修煉底層系統建構力 (抗產業風險)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200/50 space-y-4">
+                        <div class="flex items-center space-x-3 text-indigo-600">
+                            <i class="fa-solid fa-cubes text-xl"></i>
+                            <h4 class="font-bold text-slate-800 text-sm">底層能力（Meta Skill）的三大維度</h4>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200/40 text-xs">
+                                <strong class="text-indigo-600 block mb-1">1. 抗產業風險</strong>
+                                <span>能力不侷限於美業。可無縫橫移至醫美、餐飲、電商、SaaS、健身房等任何服務型企業。</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200/40 text-xs">
+                                <strong class="text-indigo-600 block mb-1">2. AI 放大器效應</strong>
+                                <span>AI 負責生產 SOP 與 Dashboard，你負責判斷「哪一個流程是瓶頸」以及「KPI 如何設計」。</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200/40 text-xs">
+                                <strong class="text-indigo-600 block mb-1">3. 極度契合天賦</strong>
+                                <span>你熱愛的是「設計遊戲規則（規律/策略/回饋）」，這正是系統架構師的大腦模型。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: 30-Year Future Compass Framework (Interactive 4 Levels) -->
+        <section id="future-framework" class="py-4 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl font-extrabold text-tech-900 tracking-tight">未來 30 年世界情勢與定位羅盤</h2>
+                <p class="text-slate-500 text-sm">
+                    基於四層分析架構（Level 1 至 Level 4），從最外層的世界不可逆趨勢，一層一層收斂出最適合你的新興職位與終極職場定位。
+                </p>
+            </div>
+
+            <!-- Level Selector Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 bg-slate-100 p-1.5 rounded-2xl max-w-4xl mx-auto">
+                <button onclick="switchLevelTab('level1', this)" class="level-tab-btn btn-active px-5 py-3 rounded-xl text-xs font-bold tracking-wider uppercase transition-all duration-300">
+                    L1. 30年世界趨勢
+                </button>
+                <button onclick="switchLevelTab('level2', this)" class="level-tab-btn px-5 py-3 rounded-xl text-xs font-bold tracking-wider text-slate-500 uppercase hover:text-slate-900 transition-all duration-300">
+                    L2. 企業需求能力
+                </button>
+                <button onclick="switchLevelTab('level3', this)" class="level-tab-btn px-5 py-3 rounded-xl text-xs font-bold tracking-wider text-slate-500 uppercase hover:text-slate-900 transition-all duration-300">
+                    L3. 天賦契合分析
+                </button>
+                <button onclick="switchLevelTab('level4', this)" class="level-tab-btn px-5 py-3 rounded-xl text-xs font-bold tracking-wider text-slate-500 uppercase hover:text-slate-900 transition-all duration-300">
+                    L4. 適合你的職位
+                </button>
+            </div>
+
+            <!-- Dynamic Content Box for Future Compass -->
+            <div id="level-content-box" class="glass-card rounded-3xl p-8 md:p-12 border border-slate-200/80 shadow-sm relative transition-all duration-500 min-h-[480px]">
+                <!-- Static background decoration -->
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-indigo-50 rounded-full blur-3xl -z-10"></div>
+                
+                <!-- LEVEL 1: DEFAULT CONTENT -->
+                <div id="level1-content" class="space-y-8">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-tech-accent uppercase tracking-widest font-mono">LEVEL 1: World Trends (30 Years)</span>
+                            <h3 class="text-2xl font-bold text-slate-900 mt-1">未來 30 年，不會改變的七大確定性趨勢</h3>
+                        </div>
+                        <span class="px-3 py-1 bg-indigo-50 text-[10px] font-bold text-tech-accent rounded-full">趨勢定錨</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Trend 1 -->
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-indigo-50 text-tech-accent rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-robot"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">一、AI 取代「執行」而非「經營」</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">AI 能高速處理文案、程式碼、初階數據與簡報。執行工作的價值暴跌，但決定方向、設計 KPI、承擔商業決策與協調組織的「經營者」價值將呈指數增長。</p>
+                        </div>
+                        <!-- Trend 2 -->
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-emerald-50 text-tech-emerald rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-arrows-spin"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">二、AI 流程落地人才（稀缺）</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">未來不是有沒有 AI 的差別，而是「誰能把 AI 放進商業流程（AI Workflow）中創造可衡量利潤」。沒有 SOP、沒有 KPI，AI 就只是玩具而非產能。</p>
+                        </div>
+                        <!-- Trend 3 -->
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-rose-50 text-tech-rose rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-users-slash"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">三、組織微型化，效率極端化</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">過去需要 100 人的公司，未來透過自動化與 AI 系統可能只需要 20 人。組織將變得更小、更有彈性，極端依賴自動化系統、SOP 與關鍵營運數據儀表板。</p>
+                        </div>
+                        <!-- Trend 4 -->
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-amber-50 text-tech-gold rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-chart-line"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">四、數據驅動管理是基本生存線</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">BI 工具普及，取得數據不再是優勢。稀缺能力是「如何解讀並精準診斷數據」，例如你能一眼看出 Excel 的數據背後是哪個員工太想收大單而漏掉轉換率。</p>
+                        </div>
+                        <!-- Trend 5 -->
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-people-group"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">五、人口老齡化與結構性缺工</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">缺工將是常態。企業不再能單純靠「人盯人」或強大的個人意志來營運，必須依賴「標準培訓系統、自動化分配機制」讓普通人進來也能快速創造績效。</p>
+                        </div>
+                        <!-- Trend 6 -->
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-shop"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">六、實體服務業的營運數位重組</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">美容、健身、診所等體驗服務無法被 AI 完全消滅，但其管理必須從「老師傅制 / 靠人盯」轉換為「靠 SaaS 系統、數據儀表板與流程複製」，這也是你的優勢所在。</p>
+                        </div>
+                        <!-- Trend 7 -->
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all md:col-span-2 lg:col-span-3">
+                            <div class="flex items-center space-x-3 text-tech-accent mb-1">
+                                <div class="h-8 w-8 bg-indigo-50 text-tech-accent rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-shuffle"></i></div>
+                                <h4 class="font-bold text-slate-800 text-sm">七、大整合時代：AI + 人力 + 流程 + 策略 的超級系統</h4>
+                            </div>
+                            <p class="text-xs text-slate-500 leading-relaxed">未來最有價值的人才，不是純程式工程師，也不是純管理人。而是能把 AI 工作流、團隊激勵看板、廣告流量策略和公司商業目標整合在一張 Excel 或 Dashboard 上的「大架構師」。這與你的底層核心天賦高度重合。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Talent Matrix (Radar Chart Alternative) -->
+        <section id="talent-matrix" class="py-4">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <h2 class="text-3xl font-extrabold text-tech-900 tracking-tight">Paul 的底層天賦潛能矩陣</h2>
+                <p class="text-slate-500 text-sm">
+                    行銷只是你的表象工具，你真正的超能力是將一個「混亂的系統」重組為「可持續成長的極致引擎」。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Talent 1 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col justify-between border border-indigo-50/50">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <div class="h-12 w-12 bg-indigo-50 rounded-xl flex items-center justify-center text-tech-accent text-xl">
+                                <i class="fa-solid fa-stethoscope"></i>
+                            </div>
+                            <div class="flex space-x-1 text-amber-400">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">商業精準診斷能力 (Business Diagnosis)</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">
+                            你看到一家公司的問題，從來不是流於表面的「業績差」或「員工笨」。你擅長直接拆解變數：流量、轉換、客單價、產品定價、激勵機制，並從 Excel 複雜數值中，一眼揪出那個阻礙流動的真正瓶頸。
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-tech-accent">
+                        <span>心流表現：解構關鍵痛點</span>
+                        <span class="bg-indigo-50 px-2 py-1 rounded">Lv.99</span>
+                    </div>
+                </div>
+
+                <!-- Talent 2 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col justify-between border border-indigo-50/50">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <div class="h-12 w-12 bg-emerald-50 rounded-xl flex items-center justify-center text-tech-emerald text-xl">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <div class="flex space-x-1 text-amber-400">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">可複製成長系統設計 (Scalable Systems)</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">
+                            你的最大核心優勢。你不相信「純粹靠老闆盯著」或「靠特定銷售天才」的運作。你熱愛將不確定性包裝成 SOP、每日數據、KPI 與自動競爭機制，讓組織變成一具能自主成長運作的精巧機器。
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-tech-emerald">
+                        <span>心流表現：建立自動化模型</span>
+                        <span class="bg-emerald-50 px-2 py-1 rounded">Lv.98</span>
+                    </div>
+                </div>
+
+                <!-- Talent 3 -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col justify-between border border-indigo-50/50">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <div class="h-12 w-12 bg-rose-50 rounded-xl flex items-center justify-center text-tech-rose text-xl">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <div class="flex space-x-1 text-amber-400">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">教練型與勝者領導力 (Coach Leadership)</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">
+                            你不是傳統靠強人魅力或行政壓力的主管。你是德州撲克、籃球般的「教練與隊長」。你運用策略、數據與清晰透明的賽制激勵團隊。你最大的快樂之一是「近距離看著普通員工變強並共同獲勝」。
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-tech-rose">
+                        <span>心流表現：激發人才潛能</span>
+                        <span class="bg-rose-50 px-2 py-1 rounded">Lv.85</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Tool: The Game-like Growth System Simulator -->
+        <section id="system-simulator" class="py-4">
+            <div class="glass-card rounded-3xl p-8 md:p-12 border border-slate-100 shadow-xl overflow-hidden relative">
+                <div class="absolute top-0 right-0 w-80 h-80 bg-indigo-100/30 rounded-full blur-3xl -z-10"></div>
+                
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-8 border-b border-slate-200/60 mb-8">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 text-indigo-600 text-xs font-semibold tracking-wider uppercase mb-1">
+                            <i class="fa-solid fa-dice"></i>
+                            <span>Interactive Sandbox</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-tech-900">商業策略最佳化模擬器 (AI + SOP 聯動版)</h2>
+                        <p class="text-sm text-slate-500 mt-1">「把創業當成遊戲在優化」— 模擬牙齒美容店從 20 萬營收突破 100 萬的「系統槓桿」過程。</p>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl px-4 py-3 flex items-center space-x-3">
+                        <div class="h-2.5 w-2.5 rounded-full bg-tech-emerald glow-pulse"></div>
+                        <span class="text-xs font-medium text-indigo-900">即時回饋系統運作中</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left: Control Sliders (System Inputs) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <h3 class="text-sm font-bold text-slate-700 tracking-wider uppercase pb-2 border-b border-slate-100">
+                            調整系統控制槓桿 (System Inputs)
+                        </h3>
+                        
+                        <!-- Slider 1: Traffic -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-medium text-slate-700">1. 行銷廣告流量 (月訪客)</span>
+                                <span class="font-bold text-tech-accent" id="val-traffic">2,000 人</span>
+                            </div>
+                            <input type="range" id="slider-traffic" min="1000" max="6000" step="500" value="2000" 
+                                   class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                            <p class="text-[11px] text-slate-400">代表：廣告投放、品牌曝光等新客導入量。</p>
+                        </div>
+
+                        <!-- Slider 2: Conversion Rate -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-medium text-slate-700">2. 店員銷售轉化率 (SOP優化)</span>
+                                <span class="font-bold text-tech-accent" id="val-conv">20 %</span>
+                            </div>
+                            <input type="range" id="slider-conv" min="10" max="60" step="5" value="20" 
+                                   class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                            <p class="text-[11px] text-slate-400">代表：透過 SOP 改善、不追盲目大單與數值透明化後的成交機率。</p>
+                        </div>
+
+                        <!-- Slider 3: Average Order Value -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-medium text-slate-700">3. 客單價 (AOV)</span>
+                                <span class="font-bold text-tech-accent" id="val-aov">5,000 元</span>
+                            </div>
+                            <input type="range" id="slider-aov" min="3000" max="8000" step="500" value="5000" 
+                                   class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                            <p class="text-[11px] text-slate-400">代表：合理的定價策略及加購機制。</p>
+                        </div>
+
+                        <!-- Slider 4: Team Incentive Boost -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-medium text-slate-700">4. 數據透明度、AI 流程與競爭機制</span>
+                                <span class="font-bold text-tech-accent" id="val-incentive">1.0 x</span>
+                            </div>
+                            <input type="range" id="slider-incentive" min="1.0" max="1.5" step="0.1" value="1.0" 
+                                   class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                            <p class="text-[11px] text-slate-400">代表：用數據看板、AI 自動提醒、以及激發員工自驅力的槓桿係數。</p>
+                        </div>
+
+                        <div class="pt-4">
+                            <button id="btn-reset-simulator" class="w-full py-2.5 text-xs font-semibold tracking-wider text-slate-500 bg-slate-100 hover:bg-slate-200/80 transition-colors rounded-xl">
+                                重設回初始狀態 (20萬業績低谷)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live System Dashboard (Outputs) -->
+                    <div class="lg:col-span-7 bg-slate-900 text-white rounded-2xl p-6 md:p-8 space-y-6 shadow-2xl relative overflow-hidden">
+                        <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl"></div>
+                        
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                            <div class="text-xs font-mono tracking-widest text-slate-400 uppercase">System Output Monitor</div>
+                            <div class="px-2.5 py-1 text-[10px] font-mono rounded bg-slate-800 text-emerald-400">CONNECTED</div>
+                        </div>
+
+                        <!-- Main Big Metric: Monthly Revenue -->
+                        <div class="space-y-1">
+                            <span class="text-xs text-slate-400 uppercase tracking-widest font-mono">預期月營收 (Monthly Revenue)</span>
+                            <div class="flex items-baseline space-x-2">
+                                <span class="text-4xl md:text-5xl font-black text-emerald-400 tracking-tight" id="result-revenue">NT$ 200,000</span>
+                                <span class="text-xs text-slate-400" id="result-multiplier">初始值</span>
+                            </div>
+                        </div>
+
+                        <!-- System Flow Visual Block diagram -->
+                        <div class="bg-slate-950 rounded-xl p-4 border border-slate-800/80 space-y-4">
+                            <span class="text-xs text-slate-500 uppercase tracking-widest font-mono">系統增益路徑解構</span>
+                            
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                                    <div class="text-[10px] text-slate-500">流量入口</div>
+                                    <div class="font-bold text-slate-300 mt-1" id="flow-traffic">2k</div>
+                                </div>
+                                <div class="p-3 bg-indigo-950/40 border border-indigo-900/50 rounded-lg relative">
+                                    <div class="text-[10px] text-indigo-400">轉化乘數</div>
+                                    <div class="font-bold text-indigo-300 mt-1" id="flow-conv">20%</div>
+                                    <span class="absolute top-1/2 -right-1 transform -translate-y-1/2 text-slate-600 text-xs">×</span>
+                                </div>
+                                <div class="p-3 bg-emerald-950/20 border border-emerald-900/40 rounded-lg">
+                                    <div class="text-[10px] text-emerald-400">激勵/AI槓桿</div>
+                                    <div class="font-bold text-emerald-300 mt-1" id="flow-incentive">1.0x</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Commentary / Insights -->
+                        <div class="p-4 rounded-xl bg-slate-950 border-l-4 border-indigo-500 text-slate-300 text-xs leading-relaxed" id="simulator-feedback">
+                            這是你朋友店剛開始一整年業績低迷時的慘況（20 萬月營收）。你可以嘗試往右滑動調整「行銷流量」和「轉化率」，看看當系統被你全面優化時，營收會產生如何驚人的複合增長。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hedgehog Concept & Ikigai Interactive Dashboard -->
+        <section id="ikigai" class="py-4">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <h2 class="text-3xl font-extrabold text-tech-900 tracking-tight">黃金交集：刺蝟原則 × Ikigai 框架</h2>
+                <p class="text-slate-500 text-sm">探索「熱情、能力、市場與價值」的究極匯聚點，找到你一輩子都不會累的人生主線。</p>
+            </div>
+
+            <!-- Custom Interactive Venn/Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Navigation Tabs (Vertical/Grid on Mobile) -->
+                <div class="lg:col-span-4 flex flex-col gap-3">
+                    <button onclick="switchIkigaiTab('love', this)" class="ikigai-tab-btn btn-active text-left p-4 rounded-xl transition-all border border-slate-200/60 flex items-center space-x-4">
+                        <div class="h-10 w-10 bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-heart"></i></div>
+                        <div>
+                            <div class="font-bold text-sm">你真正熱愛的 (Love)</div>
+                            <div class="text-xs opacity-80 mt-0.5">解構、最佳化與共同獲勝</div>
+                        </div>
+                    </button>
+                    <button onclick="switchIkigaiTab('good', this)" class="ikigai-tab-btn text-left p-4 bg-white hover:bg-slate-50 rounded-xl transition-all border border-slate-200/60 flex items-center space-x-4">
+                        <div class="h-10 w-10 bg-indigo-100 text-tech-accent rounded-lg flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-brain"></i></div>
+                        <div>
+                            <div class="font-bold text-sm">你能夠世界頂尖的 (Great At)</div>
+                            <div class="text-xs text-slate-400 mt-0.5">系統思維與商業重組能力</div>
+                        </div>
+                    </button>
+                    <button onclick="switchIkigaiTab('need', this)" class="ikigai-tab-btn text-left p-4 bg-white hover:bg-slate-50 rounded-xl transition-all border border-slate-200/60 flex items-center space-x-4">
+                        <div class="h-10 w-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-globe"></i></div>
+                        <div>
+                            <div class="font-bold text-sm">世界當前需要的 (Need)</div>
+                            <div class="text-xs text-slate-400 mt-0.5">企業系統化成長解決方案</div>
+                        </div>
+                    </button>
+                    <button onclick="switchIkigaiTab('paid', this)" class="ikigai-tab-btn text-left p-4 bg-white hover:bg-slate-50 rounded-xl transition-all border border-slate-200/60 flex items-center space-x-4">
+                        <div class="h-10 w-10 bg-emerald-100 text-tech-emerald rounded-lg flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-coins"></i></div>
+                        <div>
+                            <div class="font-bold text-sm">高收入且能變現的 (Paid For)</div>
+                            <div class="text-xs text-slate-400 mt-0.5">成長顧問、經營長 (COO)</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Display Card Content dynamically based on selection -->
+                <div class="lg:col-span-8 bg-white border border-slate-200/80 rounded-3xl p-8 md:p-10 flex flex-col justify-between relative shadow-sm">
+                    <!-- Absolute glowing element inside -->
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-100/30 rounded-full blur-3xl"></div>
+
+                    <!-- Dynamic Card Body -->
+                    <div id="ikigai-content" class="space-y-6">
+                        <!-- Default: Love Content -->
+                        <div>
+                            <div class="inline-flex items-center space-x-1.5 bg-rose-50 text-rose-600 px-3 py-1 rounded-full text-xs font-semibold uppercase mb-4">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>Love</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">你真正熱愛的，不是盲目的「努力」，而是「策略遊戲」</h3>
+                            <p class="text-slate-600 mt-4 leading-relaxed">
+                                德州撲克、籃球Mismatch、競技排位賽與商業數據。這一切對你而言，底層邏輯都是一樣的：<strong class="text-slate-900">「在有限資源與規則下，尋找最佳期望值，然後驗證、優化，直到贏得比賽。」</strong> 
+                                你不愛重複與無聊。你最著迷的是在複雜的事物中破解系統，找出那條能將勝率最大化的致勝路徑。
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                                <div class="bg-rose-50/40 p-4 rounded-xl border border-rose-100">
+                                    <div class="font-semibold text-rose-900 text-sm">最享受的過程</div>
+                                    <p class="text-xs text-rose-700/80 mt-1">解構問題、優化漏斗流程、設計令人自動拼搏的遊戲规则。</p>
+                                </div>
+                                <div class="bg-rose-50/40 p-4 rounded-xl border border-rose-100">
+                                    <div class="font-semibold text-rose-900 text-sm">成就感的本質</div>
+                                    <p class="text-xs text-rose-700/80 mt-1">不只是賺進大筆金錢，而是「我親自建立的機制到現在還在高效運轉」。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Solid intersection summary -->
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-50 -mx-8 -mb-10 p-8 rounded-b-3xl">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Paul 的個人定位 (Personal Positioning)</span>
+                            <div class="font-bold text-slate-800 text-base mt-1">
+                                打造可持續成長系統的經營者與團隊教練
+                            </div>
+                        </div>
+                        <span class="px-3.5 py-1.5 bg-tech-accent text-white text-xs font-semibold rounded-lg shadow-sm">
+                            刺蝟交集 100%
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Energy Engine: Flow State vs Exhaustion Routine -->
+        <section id="energy-engine" class="py-4">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <h2 class="text-3xl font-extrabold text-tech-900 tracking-tight">心流引擎 與 警示標誌</h2>
+                <p class="text-slate-500 text-sm">了解什麼最能為你充電，以及什麼工作內容會讓你迅速「電力歸零」。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- High Fuel: Flow Engine -->
+                <div class="glass-card rounded-3xl p-8 border-l-4 border-l-tech-emerald">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="h-10 w-10 bg-emerald-50 rounded-lg flex items-center justify-center text-tech-emerald text-lg">
+                            <i class="fa-solid fa-battery-three-quarters animate-pulse"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-lg">極致心流狀態 (High Fuel)</h3>
+                            <p class="text-xs text-slate-400">當你在做這些事時，會忘記吃飯、忘記時間：</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 text-sm text-slate-600">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-regular fa-circle-check text-tech-emerald mt-1"></i>
+                            <span><strong>研究商業模式與 SOP</strong>：解構流量的導入、分析數據並於會議中分享策略。</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-regular fa-circle-check text-tech-emerald mt-1"></i>
+                            <span><strong>競技策略博弈</strong>：玩德州撲克（研究機率/期望值/心理學）、打籃球尋找錯位、競技遊戲上天梯。</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-regular fa-circle-check text-tech-emerald mt-1"></i>
+                            <span><strong>設計引導人自驅的環境</strong>：設計指標、建立排行榜，看著團隊內部形成良性競爭。</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-regular fa-circle-check text-tech-emerald mt-1"></i>
+                            <span><strong>優化與迭代</strong>：新產品上線、流量成本變化時，重新配置資源以突破困局。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- High Drain: Routine Warning -->
+                <div class="glass-card rounded-3xl p-8 border-l-4 border-l-tech-rose">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="h-10 w-10 bg-rose-50 rounded-lg flex items-center justify-center text-tech-rose text-lg">
+                            <i class="fa-solid fa-battery-empty text-tech-rose"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-lg">能量耗竭警訊 (Drain Mode)</h3>
+                            <p class="text-xs text-slate-400">以下工作毫無難度，卻會摧毀你的鬥志，讓你拼命想拖延：</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 text-sm text-slate-600">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-regular fa-circle-xmark text-tech-rose mt-1"></i>
+                            <span><strong>毫無思考價值的 Routine 工作</strong>：例如純手工 Key 資料、文書資料建檔。</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-regular fa-circle-xmark text-tech-rose mt-1"></i>
+                            <span><strong>面對毫無邏輯與不願學習的人</strong>：因缺乏耐心、痛恨無效率而感到極度疲憊。</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-regular fa-circle-xmark text-tech-rose mt-1"></i>
+                            <span><strong>陷入一成不變、已經毫無優化空間的安穩環境</strong>：沒有新挑戰、營收固定、指標無法再精進。</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-regular fa-circle-xmark text-tech-rose mt-1"></i>
+                            <span><strong>一對一的高情感消耗輔導</strong>：如果對方缺乏客觀數據反饋，只停留在感性抱怨。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Warning / Coachable Insights Callout -->
+            <div class="mt-8 bg-amber-50/50 border border-amber-100 rounded-2xl p-6 flex flex-col md:flex-row items-start space-y-4 md:space-y-0 md:space-x-4 max-w-5xl mx-auto">
+                <div class="h-10 w-10 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-amber-900 text-sm">卓越顧問大師的「潛在自我盲點提醒」</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        你對系統和效率過於敏感，一眼就能看到流程缺陷。這會導致你對「沒邏輯、反應慢」的人失去耐心。在未來管理更龐大的組織時，你需要謹記：<strong class="text-slate-800">一套完美的制度並不會自我推動，最耗費時間的往往是「人的適應期」與「衝突共識的建立」</strong>。你的下一個人生槓桿，在於刻意練習「說服抗拒的人，在衝突中建立共識」。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Roadmap Section -->
+        <section id="roadmap" class="py-4">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl font-extrabold text-tech-900 tracking-tight">Paul 未來 5 - 30 年職涯作戰藍圖</h2>
+                <p class="text-slate-500 text-sm">從「能力產品化」到「企業營運系統架構師」的蛻變之路，如何將天賦系統化變現。</p>
+            </div>
+
+            <!-- Vertical Tech Timeline -->
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Center vertical line (for desktop) -->
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-0.5 bg-slate-200"></div>
+
+                <!-- Phase 1 -->
+                <div class="relative md:flex items-center justify-between mb-12 md:mb-20">
+                    <!-- Point dot -->
+                    <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 h-8 w-8 rounded-full bg-indigo-50 border-4 border-indigo-500 items-center justify-center z-10">
+                        <div class="h-2 w-2 rounded-full bg-indigo-500"></div>
+                    </div>
+                    <!-- Card Left -->
+                    <div class="w-full md:w-[45%] glass-card rounded-2xl p-6 md:p-8 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-tech-accent uppercase tracking-widest font-mono">第一階段 (0 ~ 3 年)</span>
+                            <span class="px-2.5 py-1 bg-indigo-50 text-[10px] font-bold text-tech-accent rounded">當前重點</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800">能力產品化 (Productize Capability)</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            你之前的成功（例如牙齒美學店）很強，但仍相當程度「依賴你個人」的介入診斷。在這個階段，你需要把你腦袋裡的「成長方法論」整理成一套不依賴你的標準框架。
+                        </p>
+                        <div class="space-y-2 pt-2">
+                            <div class="flex items-center text-xs text-slate-600 font-medium">
+                                <i class="fa-solid fa-square-check text-tech-accent mr-2"></i>
+                                <span>撰寫專屬《商業診斷流程與清單》</span>
+                            </div>
+                            <div class="flex items-center text-xs text-slate-600 font-medium">
+                                <i class="fa-solid fa-square-check text-tech-accent mr-2"></i>
+                                <span>導入 AI 工具：建立初步 AI Workflow SOP</span>
+                            </div>
+                            <div class="flex items-center text-xs text-slate-600 font-medium">
+                                <i class="fa-solid fa-square-check text-tech-accent mr-2"></i>
+                                <span>標準化 KPI 設計原則與良性激勵看板</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right placeholder (desktop only) -->
+                    <div class="hidden md:block w-[45%]"></div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="relative md:flex items-center justify-between mb-12 md:mb-20">
+                    <!-- Point dot -->
+                    <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 h-8 w-8 rounded-full bg-emerald-50 border-4 border-tech-emerald items-center justify-center z-10">
+                        <div class="h-2 w-2 rounded-full bg-tech-emerald"></div>
+                    </div>
+                    <!-- Left placeholder (desktop only) -->
+                    <div class="hidden md:block w-[45%]"></div>
+                    <!-- Card Right -->
+                    <div class="w-full md:w-[45%] glass-card rounded-2xl p-6 md:p-8 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-tech-emerald uppercase tracking-widest font-mono">第二階段 (3 ~ 7 年)</span>
+                            <span class="px-2.5 py-1 bg-emerald-50 text-[10px] font-bold text-tech-emerald rounded">系統複製</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800">建立可無限複製的品牌 (Scalable Scale)</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            如果你持續深耕美業（如裸美學）或其他實體服務。你的核心考核不再是單店利潤，而是「系統能否成功被店長複製到第2、第10、第20家分店」。
+                        </p>
+                        <div class="space-y-2 pt-2">
+                            <div class="flex items-center text-xs text-slate-600 font-medium">
+                                <i class="fa-solid fa-square-check text-tech-emerald mr-2"></i>
+                                <span>讓店務經理「培訓下一代店務經理」</span>
+                            </div>
+                            <div class="flex items-center text-xs text-slate-600 font-medium">
+                                <i class="fa-solid fa-square-check text-tech-emerald mr-2"></i>
+                                <span>脫離每日營運細節，扮演純粹營運長/董事會角色</span>
+                            </div>
+                            <div class="flex items-center text-xs text-slate-600 font-medium">
+                                <i class="fa-solid fa-square-check text-tech-emerald mr-2"></i>
+                                <span>導入 AI Agent 進行自動客服與多點數據整合</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="relative md:flex items-center justify-between">
+                    <!-- Point dot -->
+                    <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 h-8 w-8 rounded-full bg-rose-50 border-4 border-tech-rose items-center justify-center z-10">
+                        <div class="h-2 w-2 rounded-full bg-tech-rose"></div>
+                    </div>
+                    <!-- Card Left -->
+                    <div class="w-full md:w-[45%] glass-card rounded-2xl p-6 md:p-8 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-tech-rose uppercase tracking-widest font-mono">第三階段 (7 ~ 30 年)</span>
+                            <span class="px-2.5 py-1 bg-rose-50 text-[10px] font-bold text-tech-rose rounded">方法論輸出</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800">企業營運系統架構師 (Architect & Partner)</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            當你擁有多個跨領域實體店、電商系統的複製成功案例後。你的最高變現路徑將從「自己親手做」轉化為「授權並投資他人去做」，讓更多人運用你的規則贏得比賽。
+                        </p>
+                        <div class="space-y-2 pt-2">
+                            <div class="flex items-center text-xs text-slate-600 font-medium">
+                                <i class="fa-solid fa-square-check text-tech-rose mr-2"></i>
+                                <span>成為高階企業營運系統架構師 (Business OS Architect)</span>
+                            </div>
+                            <div class="flex items-center text-xs text-slate-600 font-medium">
+                                <i class="fa-solid fa-square-check text-tech-rose mr-2"></i>
+                                <span>以「成長機制、自動化工作流、系統優化」作為出資，戰略性股權變現</span>
+                            </div>
+                            <div class="flex items-center text-xs text-slate-600 font-medium">
+                                <i class="fa-solid fa-square-check text-tech-rose mr-2"></i>
+                                <span>建立高階管理者培育生態系統，輸出跨產業系統化成長方法論</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right placeholder (desktop only) -->
+                    <div class="hidden md:block w-[45%]"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Message to Self Card -->
+        <section class="py-6">
+            <div class="bg-gradient-to-r from-tech-800 via-tech-900 to-indigo-950 text-white rounded-3xl p-8 md:p-12 text-center space-y-6 shadow-2xl relative overflow-hidden">
+                <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -right-10 -top-10 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl"></div>
+                
+                <h3 class="font-serif text-2xl md:text-3xl italic tracking-wide text-slate-100">
+                    「他建立了一套直到今天還在運作的制度。他讓我們知道什麼叫真正的團隊。」
+                </h3>
+                
+                <p class="text-sm text-slate-400 max-w-xl mx-auto leading-relaxed">
+                    這是你 60 歲時，在成功的退休聚會中，最希望夥伴、員工們對你的真誠描述。這不只是一套事業，更是你天賦與熱情落實於世界的終極證據。
+                </p>
+                
+                <div class="pt-4 flex justify-center space-x-4 text-xs font-mono">
+                    <span class="text-slate-400">#企業營運系統架構師</span>
+                    <span class="text-slate-400">•</span>
+                    <span class="text-indigo-400">#策略玩家</span>
+                    <span class="text-slate-400">•</span>
+                    <span class="text-emerald-400">#30年抗變革底層天賦</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-slate-50 text-slate-400 text-xs py-8 text-center mt-20">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>Paul.TalentLedger — 卓越成長系統設計專家個人剖析網頁 © 2026</p>
+            <p class="text-slate-300">使用純 HTML5 / CSS3 / Tailwind CSS 完美驅動</p>
+        </div>
+    </footer>
+
+    <!-- JS Interactive Logic -->
+    <script>
+        // ----------------- SYSTEM SIMULATOR CODE -----------------
+        const sTraffic = document.getElementById('slider-traffic');
+        const sConv = document.getElementById('slider-conv');
+        const sAov = document.getElementById('slider-aov');
+        const sIncentive = document.getElementById('slider-incentive');
+
+        const vTraffic = document.getElementById('val-traffic');
+        const vConv = document.getElementById('val-conv');
+        const vAov = document.getElementById('val-aov');
+        const vIncentive = document.getElementById('val-incentive');
+
+        const resRevenue = document.getElementById('result-revenue');
+        const resMultiplier = document.getElementById('result-multiplier');
+        const simFeedback = document.getElementById('simulator-feedback');
+
+        const fTraffic = document.getElementById('flow-traffic');
+        const fConv = document.getElementById('flow-conv');
+        const fIncentive = document.getElementById('flow-incentive');
+
+        function updateSimulator() {
+            const trafficVal = parseInt(sTraffic.value);
+            const convVal = parseInt(sConv.value) / 100;
+            const aovVal = parseInt(sAov.value);
+            const incentiveVal = parseFloat(sIncentive.value);
+
+            // Calculate Base Expected Value
+            // Monthly Revenue = Traffic * Conversion Rate * Average Order Value * Employee Incentive Boost
+            let finalRevenue = trafficVal * convVal * aovVal * incentiveVal;
+            
+            // Format to currency NT$
+            resRevenue.innerText = 'NT$ ' + Math.round(finalRevenue).toLocaleString();
+            
+            // Update labels
+            vTraffic.innerText = trafficVal.toLocaleString() + ' 人';
+            vConv.innerText = sConv.value + ' %';
+            vAov.innerText = aovVal.toLocaleString() + ' 元';
+            vIncentive.innerText = incentiveVal.toFixed(1) + ' x';
+
+            // Update mini flowchart
+            fTraffic.innerText = (trafficVal/1000).toFixed(1) + 'k';
+            fConv.innerText = sConv.value + '%';
+            fIncentive.innerText = incentiveVal.toFixed(1) + 'x';
+
+            // Multiplier text
+            const growthRate = (finalRevenue / 200000).toFixed(1);
+            resMultiplier.innerText = `較原始狀態成長了 ${growthRate} 倍`;
+
+            // Dynamic Contextual Feedback
+            let feedback = "";
+            if (trafficVal === 2000 && sConv.value === "20" && aovVal === 5000 && incentiveVal === 1) {
+                feedback = "這是初始狀態。月營收停留在約 20 萬元。此時流量不足、銷售轉化差、員工各自為政，無數據可依。";
+            } else if (finalRevenue > 200000 && finalRevenue <= 500000) {
+                feedback = "隨著你投入精準廣告行銷（提升流量），或者稍微對員工制定基本成交規則（提升轉化），營收開始有些許起色，此時可以維持溫飽，但依然高強度依賴你天天盯緊。";
+            } else if (finalRevenue > 500000 && finalRevenue <= 900000) {
+                feedback = "系統優化發揮作用！你建立了穩定的銷售 SOP，讓轉換率拉高到 30% 以上。透過 Excel 的指標透明化（激勵槓桿提高），員工開始自主關注成交。業績正在跨向月營收百萬的門檻。";
+            } else if (finalRevenue > 900000) {
+                feedback = "🎉 成功引爆系統！你將流量導入、SOP 的成交極致化、以及自動化 AI 數據看板完美結合。這是一個「不需要你動手銷售，也能自動為你月賺百萬、自我迭代」的高效成長系統，這就是你獨一無二的天賦複利！";
+            }
+            simFeedback.innerHTML = feedback;
+        }
+
+        // Attach event listeners to simulator controls
+        [sTraffic, sConv, sAov, sIncentive].forEach(item => {
+            item.addEventListener('input', updateSimulator);
+        });
+
+        // Reset Simulator Button
+        document.getElementById('btn-reset-simulator').addEventListener('click', () => {
+            sTraffic.value = 2000;
+            sConv.value = 20;
+            sAov.value = 5000;
+            sIncentive.value = 1.0;
+            updateSimulator();
+        });
+
+        // Run once on load
+        updateSimulator();
+
+
+        // ----------------- IKIGAI TABS CODE -----------------
+        const ikigaiData = {
+            love: {
+                title: "你真正熱愛的，不是盲目的「努力」，而是「策略遊戲」",
+                badge: "Love",
+                badgeClass: "bg-rose-50 text-rose-600",
+                description: "德州撲克、籃球Mismatch、競技排位賽與商業數據。這一切對你而言，底層邏輯都是一樣的：<strong>「在有限資源與規則下，尋找最佳期望值，然後驗證、優化，直到贏得比賽。」</strong> 你不愛重複與無聊。你最著迷的是在複雜的事物中破解系統，找出那條能將勝率最大化的致勝路徑。",
+                bullets: [
+                    { t: "最享受的過程", d: "解構問題、優化漏斗流程、設計令人自動拼搏的遊戲規則。" },
+                    { t: "成就感的本質", d: "不只是賺進大筆金錢，而是「我親自建立的機制到現在還在高效運轉」。" }
+                ]
+            },
+            good: {
+                title: "你能做到世界頂尖的，是「極致系統化思考」",
+                badge: "Great At",
+                badgeClass: "bg-indigo-50 text-tech-accent",
+                description: "你天生自帶<strong>「系統拆解變數」</strong>的能力。當別人看見「這名員工很差」時，你看見的是「KPI 與獎金制度誘導了他的錯誤行為」；當別人看見「業績下滑」時，你正在拆解流量、客單、轉換、回購這四大乘數。你善於把對人的管理，昇華為對「系統」的管理，這在任何產業都是最稀缺、最不易被取代的頂級思維模式。",
+                bullets: [
+                    { t: "核心超能力", d: "商業深度診斷、系統流程設計（將混亂變簡單、將特例變 SOP）。" },
+                    { t: "天然大腦優勢", d: "數字與人性博弈的完美結合，深諳撲克期望值與競技對戰思維。" }
+                ]
+            },
+            need: {
+                title: "世界最需要的，是「將企業與團隊系統化成長的方案」",
+                badge: "Need",
+                badgeClass: "bg-blue-50 text-blue-600",
+                description: "90% 的中小企業、品牌與店鋪面臨著一樣的噩夢：<strong>「極度依賴老闆、沒有客觀數據、KPI 設計錯誤、SOP 寫了但沒落地、流量與銷售端斷層、員工沒有自驅力。」</strong>這正是世界、也是無數老闆最痛苦、最渴望有人能拯救的痛點。你的強項，正是他們唯一的救贖。",
+                bullets: [
+                    { t: "中小企業痛點", d: "缺乏數字化管理工具、不懂如何建立讓普通人變成高績效人才的環境。" },
+                    { t: "你的完美切入", d: "將美容品牌、健身房、診所、餐飲等實體服務重組為可持續成長之架構。" }
+                ]
+            },
+            paid: {
+                title: "高收入且能實現長期變現的職涯方向",
+                badge: "Paid For",
+                badgeClass: "bg-emerald-50 text-tech-emerald",
+                description: "你真正的變現資本，是一套<strong>「跨產業、可複製的成長方法論」</strong>。你不應該只是被拘束在「行銷人」或「美容院老闆」這樣的單一角色裡，你最容易賺取高額回報與成就感的管道是：",
+                bullets: [
+                    { t: "1. 企業營運長 (COO)", d: "CEO 負責決定方向與夢想，你負責把夢想拆解為數字、SOP 與結果，成為企業實權二號人物。" },
+                    { t: "2. 企業成長顧問 (Growth Consultant) / 聯手合夥", d: "幫各種需要擴張的連鎖企業診斷漏洞、重設 KPI、建立激勵賽制並獲取豐厚顧問費與股權分紅。" }
+                ]
+            }
+        };
+
+        function switchIkigaiTab(tabKey, element) {
+            // Remove active classes from all tabs
+            document.querySelectorAll('.ikigai-tab-btn').forEach(btn => {
+                btn.classList.remove('btn-active');
+                btn.classList.add('bg-white');
+            });
+            
+            // Add active class to clicked tab
+            element.classList.remove('bg-white');
+            element.classList.add('btn-active');
+
+            // Render content
+            const data = ikigaiData[tabKey];
+            const contentDiv = document.getElementById('ikigai-content');
+            
+            contentDiv.innerHTML = `
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 ${data.badgeClass} px-3 py-1 rounded-full text-xs font-semibold uppercase mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <span>${data.badge}</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">${data.title}</h3>
+                    <p class="text-slate-600 mt-4 leading-relaxed">${data.description}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/50">
+                            <div class="font-semibold text-slate-800 text-sm">${data.bullets[0].t}</div>
+                            <p class="text-xs text-slate-500 mt-1">${data.bullets[0].d}</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/50">
+                            <div class="font-semibold text-slate-800 text-sm">${data.bullets[1].t}</div>
+                            <p class="text-xs text-slate-500 mt-1">${data.bullets[1].d}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ----------------- 30-YEAR FUTURE COMPASS LOGIC -----------------
+        const levelData = {
+            level1: `
+                <div class="space-y-8">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-tech-accent uppercase tracking-widest font-mono">LEVEL 1: World Trends (30 Years)</span>
+                            <h3 class="text-2xl font-bold text-slate-900 mt-1">未來 30 年，不會改變的七大確定性趨勢</h3>
+                        </div>
+                        <span class="px-3 py-1 bg-indigo-50 text-[10px] font-bold text-tech-accent rounded-full">趨勢定錨</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-indigo-50 text-tech-accent rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-robot"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">一、AI 取代「執行」而非「經營」</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">AI 能高速處理文案、程式碼、初階數據與簡報。執行工作的價值暴跌，但決定方向、設計 KPI、承擔商業決策與協調組織的「經營者」價值將呈指數增長。</p>
+                        </div>
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-emerald-50 text-tech-emerald rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-arrows-spin"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">二、AI 流程落地人才（稀缺）</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">未來不是有沒有 AI 的差別，而是「誰能把 AI 放進商業流程（AI Workflow）中創造可衡量利潤」。沒有 SOP、沒有 KPI，AI 就只是玩具而非產能。</p>
+                        </div>
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-rose-50 text-tech-rose rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-users-slash"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">三、組織微型化，效率極端化</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">過去需要 100 人的公司，未來透過自動化與 AI 系統可能只需要 20 人。組織將變得更小、更有彈性，極端依賴自動化系統、SOP 與關鍵營運數據儀表板。</p>
+                        </div>
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-amber-50 text-tech-gold rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-chart-line"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">四、數據驅動管理是基本生存線</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">BI 工具普及，取得數據不再是優勢。稀缺能力是「如何解讀並精準診斷數據」，例如你能一眼看出 Excel 的數據背後是哪個員工太想收大單而漏掉轉換率。</p>
+                        </div>
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-people-group"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">五、人口老齡化與結構性缺工</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">缺工將是常態。企業不再能單純靠「人盯人」或強大的個人意志來營運，必須依賴「標準培訓系統、自動化分配機制」讓普通人進來也能快速創造績效。</p>
+                        </div>
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all">
+                            <div class="h-8 w-8 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-shop"></i></div>
+                            <h4 class="font-bold text-slate-800 text-sm">六、實體服務業的營運數位重組</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">美容、健身、診所等體驗服務無法被 AI 完全消滅，但其管理必須從「老師傅制 / 靠人盯」轉換為「靠 SaaS 系統、數據儀表板與流程複製」，這也是你的優勢所在。</p>
+                        </div>
+                        <div class="bg-white border border-slate-100 p-5 rounded-2xl space-y-2 hover:shadow-md transition-all md:col-span-2 lg:col-span-3">
+                            <div class="flex items-center space-x-3 text-tech-accent mb-1">
+                                <div class="h-8 w-8 bg-indigo-50 text-tech-accent rounded-lg flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-shuffle"></i></div>
+                                <h4 class="font-bold text-slate-800 text-sm">七、大整合時代：AI + 人力 + 流程 + 策略 的超級系統</h4>
+                            </div>
+                            <p class="text-xs text-slate-500 leading-relaxed">未來最有價值的人才，不是純程式工程師，也不是純管理人。而是能把 AI 工作流、團隊激勵看板、廣告流量策略和公司商業目標整合在一張 Excel 或 Dashboard 上的「大架構師」。這與你的底層核心天賦高度重合。</p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            level2: `
+                <div class="space-y-8">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-tech-emerald uppercase tracking-widest font-mono">LEVEL 2: Enterprise Demands (Role Category)</span>
+                            <h3 class="text-2xl font-bold text-slate-900 mt-1">企業未來三十年真正需要的 5 種人才類型</h3>
+                        </div>
+                        <span class="px-3 py-1 bg-emerald-50 text-[10px] font-bold text-tech-emerald rounded-full">需求對位</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                        <!-- Type 1 -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <span class="text-[10px] font-bold text-slate-400 font-mono">01. 執行者 (Executor)</span>
+                                <h4 class="font-bold text-slate-800 text-sm">行政 / 建檔 / 基礎客服</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">完全重複無挑戰的工作，這類職缺將因 AI 工作流的成熟被極大裁撤。</p>
+                            </div>
+                            <span class="text-xs font-semibold text-rose-500 mt-4"><i class="fa-solid fa-triangle-exclamation"></i> 高度可替代</span>
+                        </div>
+                        <!-- Type 2 -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <span class="text-[10px] font-bold text-slate-400 font-mono">02. 專家 (Expert)</span>
+                                <h4 class="font-bold text-slate-800 text-sm">程式 / 廣告投手 / 設計師</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">單點專業型人才。未來必須學會運用 AI 提高自身 5~10 倍的輸出效率。</p>
+                            </div>
+                            <span class="text-xs font-semibold text-amber-500 mt-4"><i class="fa-solid fa-clock"></i> 門檻提高</span>
+                        </div>
+                        <!-- Type 3 -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <span class="text-[10px] font-bold text-slate-400 font-mono">03. 管理者 (Manager)</span>
+                                <h4 class="font-bold text-slate-800 text-sm">團隊溝通 / 進度管理</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">負責推動專案並協調人員。隨組織扁平化，對數據管理能力要求增加。</p>
+                            </div>
+                            <span class="text-xs font-semibold text-blue-500 mt-4"><i class="fa-solid fa-user-gear"></i> 職能面臨重組</span>
+                        </div>
+                        <!-- Type 4: Paul's Spot -->
+                        <div class="bg-indigo-50 p-5 rounded-2xl border border-indigo-200/50 flex flex-col justify-between relative shadow-sm">
+                            <div class="absolute -top-3 -right-3 h-6 w-6 bg-tech-accent text-white rounded-full flex items-center justify-center text-[10px] font-bold"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="space-y-3">
+                                <span class="text-[10px] font-bold text-tech-accent font-mono">04. 系統建構者 (Builder)</span>
+                                <h4 class="font-bold text-indigo-900 text-sm">流程與 KPI 機制設計</h4>
+                                <p class="text-xs text-indigo-950/80 leading-relaxed"><strong>【Paul 的天賦落點】</strong>設計商業儀表板、規劃 SOP、導入 AI 協同，建構自動成長機制。</p>
+                            </div>
+                            <span class="text-xs font-bold text-tech-accent mt-4"><i class="fa-solid fa-star"></i> 你的核心優勢</span>
+                        </div>
+                        <!-- Type 5 -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <span class="text-[10px] font-bold text-slate-400 font-mono">05. 資本配置者 (Allocator)</span>
+                                <h4 class="font-bold text-slate-800 text-sm">CEO / 創投 / 併購合夥</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">掌管核心資源的分配與戰略投資方向，決定資金及系統去往何處。</p>
+                            </div>
+                            <span class="text-xs font-semibold text-emerald-500 mt-4"><i class="fa-solid fa-rocket"></i> 長期進階方向</span>
+                        </div>
+                    </div>
+                </div>
+            `,
+            level3: `
+                <div class="space-y-8">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest font-mono">LEVEL 3: Talent Synergy (AI Co-evolution)</span>
+                            <h3 class="text-2xl font-bold text-slate-900 mt-1">Paul 的天賦優勢如何與 AI 實現共生放大？</h3>
+                        </div>
+                        <span class="px-3 py-1 bg-indigo-50 text-[10px] font-bold text-tech-accent rounded-full">天賦倍增</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-slate-800 text-base">為什麼 AI 不會取代你，反而會「放大」你的天賦？</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                AI 是一個非常強大的<strong>執行引擎</strong>，它可以依照指令產出精準的 Excel 公式、寫出標準的 SOP 文字草稿、甚至自動生成報表。但 AI 缺乏對人性的洞察、對商業底層的直覺以及承擔風險的決策。
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-3 text-xs text-slate-600">
+                                    <i class="fa-solid fa-xmark text-rose-500 mt-0.5"></i>
+                                    <span><strong>AI 做不到的：</strong> 它不知道美容店內「員工太想收大單」是轉化率低落的真正瓶頸，它也無法說服員工在良性競爭中共同求勝。</span>
+                                </div>
+                                <div class="flex items-start space-x-3 text-xs text-slate-600">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
+                                    <span><strong>你能做到的：</strong> 你利用數據揪出流程瓶頸，重新設計 KPI。AI 則替你把這套 KPI 與流程，自動化地導入到 CRM 系統中。</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Amplification Card -->
+                        <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl p-6 md:p-8 space-y-4 shadow-xl">
+                            <div class="text-xs font-mono text-indigo-300 uppercase tracking-widest">AI Amplification Matrix / AI 放大模型</div>
+                            
+                            <div class="space-y-4 text-xs font-mono">
+                                <div class="border-b border-indigo-800 pb-3">
+                                    <span class="text-slate-400 block mb-1">[ 你的大腦 (策略與系統大腦) ]</span>
+                                    <span class="text-indigo-200">1. 精準商業診斷、痛點解構</span><br>
+                                    <span class="text-indigo-200">2. 激勵賽制、KPI與數據看板藍圖設計</span>
+                                </div>
+                                <div class="flex items-center justify-center py-1 text-emerald-400">
+                                    <i class="fa-solid fa-circle-plus text-xl mr-2"></i>
+                                    <span>高效協同、天賦放大</span>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-lg border border-indigo-900">
+                                    <span class="text-slate-400 block mb-1">[ AI 算力支援 (自動化執行) ]</span>
+                                    <span class="text-emerald-300">1. 自動生成 SOP、多渠道數據匯總</span><br>
+                                    <span class="text-emerald-300">2. 智慧合規檢測、即時績效異常提醒</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            level4: `
+                <div class="space-y-8">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-tech-gold uppercase tracking-widest font-mono">LEVEL 4: Future Roles & Your Ultimate Title</span>
+                            <h3 class="text-2xl font-bold text-slate-900 mt-1">適合 Paul 的現有與新興高價值職位矩陣</h3>
+                        </div>
+                        <span class="px-3 py-1 bg-amber-50 text-[10px] font-bold text-tech-gold rounded-full">精準定位</span>
+                    </div>
+
+                    <!-- Positioning Table -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="min-w-full divide-y divide-slate-200 text-left text-xs text-slate-600">
+                            <thead class="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-4 py-3">職位名稱 (Role)</th>
+                                    <th class="px-4 py-3">契合度指數</th>
+                                    <th class="px-4 py-3">核心職責與在未來 30 年的價值</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr>
+                                    <td class="px-4 py-3.5 font-bold text-slate-900">Growth Systems Builder (成長系統建構者)</td>
+                                    <td class="px-4 py-3.5"><span class="text-tech-accent font-bold"><i class="fa-solid fa-star"></i> 5.0 / 5.0</span></td>
+                                    <td class="px-4 py-3.5">最契合核心天賦，負責幫企業把「零散的行銷、銷售與管理」整合為自動運作流程。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3.5 font-bold text-slate-900">Business Operating System Architect (企業營運系統架構師)</td>
+                                    <td class="px-4 py-3.5"><span class="text-tech-gold font-bold"><i class="fa-solid fa-crown"></i> 終極目標</span></td>
+                                    <td class="px-4 py-3.5"><strong>【Paul 的聖杯定位】</strong>不負責單店管理，而是幫多個企業或連鎖品牌「設計底層營運架構與數字制度」。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3.5 font-bold text-slate-900">Franchise Operations Director (連鎖營運總監)</td>
+                                    <td class="px-4 py-3.5"><span class="text-tech-accent font-bold">4.8 / 5.0</span></td>
+                                    <td class="px-4 py-3.5">將單一成功店面模型，透過高度標準化的 SOP、數據監測與人員激勵複製至 20 家以上店鋪。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3.5 font-bold text-slate-900">COO (營運長)</td>
+                                    <td class="px-4 py-3.5"><span class="text-slate-700 font-bold">4.8 / 5.0</span></td>
+                                    <td class="px-4 py-3.5">將 CEO 的策略與商業理想，轉化為實際營運指標、Dashboard、各部門績效數據與日常執行結果。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3.5 font-bold text-slate-900">AI Workflow Architect (AI 工作流程架構師)</td>
+                                    <td class="px-4 py-3.5"><span class="text-slate-700 font-bold">4.5 / 5.0</span></td>
+                                    <td class="px-4 py-3.5">【新興職位】理解各種 AI 工具有何產能，並將它們串接到公司的 CRM、客服或行銷鏈路中。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3.5 font-bold text-slate-900">Operating Partner (營運合夥人)</td>
+                                    <td class="px-4 py-3.5"><span class="text-slate-700 font-bold">4.2 / 5.0</span></td>
+                                    <td class="px-4 py-3.5">創投或併購基金中，不只負責給錢，而是直接入駐被投資的公司優化其管理、營運制度、實現翻倍增長。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Core Coaching Advice Callout -->
+                    <div class="p-6 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-start space-x-4">
+                        <div class="h-10 w-10 bg-tech-accent text-white rounded-xl flex items-center justify-center text-lg shrink-0 shadow-sm"><i class="fa-solid fa-lightbulb"></i></div>
+                        <div class="space-y-1">
+                            <h5 class="font-bold text-indigo-900 text-sm">三十年不敗的職涯定心丸</h5>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                不要把自己培養成「某個產業（如美業）的專精操作者」，而要把自己培養成<strong>「任何服務型企業都渴望搶奪的成長系統設計師」</strong>。
+                                只要實體人流、數位資訊與金流還在交互運轉，只要企業需要營收成長，你精準診斷、建立 SOP、以數據激勵團隊的天賦就永遠不會過期。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        function switchLevelTab(levelKey, element) {
+            // Remove active style from all level buttons
+            document.querySelectorAll('.level-tab-btn').forEach(btn => {
+                btn.classList.remove('btn-active');
+                btn.classList.add('text-slate-500');
+            });
+
+            // Add active class to selected button
+            element.classList.remove('text-slate-500');
+            element.classList.add('btn-active');
+
+            // Render level content with smooth opacity transition
+            const box = document.getElementById('level-content-box');
+            box.style.opacity = '0';
+            setTimeout(() => {
+                box.innerHTML = `
+                    <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-indigo-50 rounded-full blur-3xl -z-10"></div>
+                    ${levelData[levelKey]}
+                `;
+                box.style.opacity = '1';
+            }, 150);
+        }
+    </script>
+</body>
+</html>
+```
+eof
+
+---
+
+### 🚀 這次優化與重新塑造的亮點說明：
+
+1. **全新融合「未來 30 年世界情勢與產業變遷」**：
+   * 在最前端引入了**「定位困惑（The Core Question）」**，將你對於未來世界不確定、想透過外在環境預測與內在優勢結合來尋找職場定位的需求，以極有邏輯的開篇呈獻。
+   * 用最核心的觀念回饋你：**不要從產業出發，而是要從跨越產業的「底層能力（Meta Skill）」出發**。
+2. **「30年未來情勢與定位羅盤」互動四層分析架構（Level 1 至 Level 4）**：
+   * **Level 1**：列出未來 30 年不會改變的**七大確定性趨勢**（包括 AI 取代執行而非經營、AI Workflow、組織微型化、人口結構缺工等）。
+   * **Level 2**：剖析企業最需要的 5 種人才模型，明確定義你在 **04. 系統建構者（Builder）** 的領先落點。
+   * **Level 3**：深度解讀 AI 如何成為你天賦的「放大器」，而非取代你（AI 擅長製造工具，你擅長發現瓶頸並設計制度）。
+   * **Level 4**：整合出適合你的新興與現有高價值職位矩陣，並確立你三十年後的終極職稱：**企業營運系統架構師（Business Operating System Architect）**。
+3. **優雅科技白美學設計與高流暢互動**：
+   * 整體採用高級、乾淨的微格線亮色調背景，結合細膩微弱的藍色／綠色漸層光暈（Elegant Tech-White）。
+   * 優化了原有的「牙齒美容店系統模擬器」和「Ikigai 黃金交叉」按鈕切換邏輯，使你能夠流暢地在不同層次的剖析之間切換，感受完全為你度身定制的系統化思考魅力。
